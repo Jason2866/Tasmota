@@ -1652,7 +1652,7 @@ void TuyaProcessRxedDP(uint8_t dpid, uint8_t type, uint8_t *data, int dpDataLen)
 
     case TUYA_TYPE_VALUE: {  // Data Type 2
       uint32_t packetValue = value; // TYpe 2 is a 32 bit integer
-        uint8_t dimIndex;
+        uint8_t dimIndex = 0xFF;  // Only valid for light functions
         bool SnsUpdate = false;
 
         if ((fnId >= TUYA_MCU_FUNC_TEMP) && (fnId <= TUYA_MCU_FUNC_TIMER4)) {      // Sensors start from fnId 71
@@ -1697,11 +1697,11 @@ void TuyaProcessRxedDP(uint8_t dpid, uint8_t type, uint8_t *data, int dpDataLen)
 
         if (fnId == TUYA_MCU_FUNC_DIMMER || fnId == TUYA_MCU_FUNC_REPORT1) { dimIndex = 0; }
 
-        if (fnId == TUYA_MCU_FUNC_DIMMER2 || fnId == TUYA_MCU_FUNC_REPORT2 || fnId == TUYA_MCU_FUNC_CT) { dimIndex = 1; }
+        if (fnId == TUYA_MCU_FUNC_DIMMER2 || fnId == TUYA_MCU_FUNC_REPORT2 || fnId == TUYA_MCU_FUNC_CT || fnId == TUYA_MCU_FUNC_WHITE) { dimIndex = 1; }
 
-        if (dimIndex == 1 && !Settings->flag3.pwm_multi_channels) {
+        if (dimIndex == 1 && fnId != TUYA_MCU_FUNC_WHITE && !Settings->flag3.pwm_multi_channels) {
         pTuya->Levels[1] = changeUIntScale(packetValue, 0, Settings->dimmer_hw_max, pTuya->CTMax, pTuya->CTMin);
-        } else {
+        } else if (dimIndex <= 1) {
         pTuya->Levels[dimIndex] = changeUIntScale(packetValue, Settings->dimmer_hw_min, Settings->dimmer_hw_max, 0, 100);
         }
 
