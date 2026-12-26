@@ -192,21 +192,21 @@ uint32_t LoraWanFrequencyToChannel(void) {
   switch (Lora->settings.region) {
     case TAS_LORA_REGION_AU915: 
       // Return 0 .. 71
-      if ((Lora->settings.frequency < 915.2) || (Lora->settings.frequency > 927.8)) {
+      if ((Lora->settings.frequency < 915.2f) || (Lora->settings.frequency > 927.8f)) {
         Lora->settings.frequency = TAS_LORAWAN_AU915_FREQUENCY_UP1;  // Fix initial frequency
         Lora->settings.bandwidth = TAS_LORAWAN_AU915_BANDWIDTH_UP1;  // Fix initial bandwidth
       }
-      else if (125.0 == Lora->settings.bandwidth) {
+      else if (125.0f == Lora->settings.bandwidth) {
         float fFrequencyDiff = Lora->settings.frequency - TAS_LORAWAN_AU915_FREQUENCY_UP1;
-        channel = (0.01 + (fFrequencyDiff / 0.2));  // 0.01 to fix rounding errors
+        channel = (0.01f + (fFrequencyDiff / 0.2f));  // 0.01 to fix rounding errors
       } else {
         float fFrequencyDiff = Lora->settings.frequency - TAS_LORAWAN_AU915_FREQUENCY_UP2;
-        channel = 64 + ((0.01 + (fFrequencyDiff / 1.6)));
+        channel = 64 + ((0.01f + (fFrequencyDiff / 1.6f)));
       }
       break;
     case TAS_LORA_REGION_EU433: {
       // EU433 JoinReq message frequencies are 433.175, 433.375 and 433.575
-      uint32_t frequency = (Lora->settings.frequency * 1000) + 0.5;
+      uint32_t frequency = (Lora->settings.frequency * 1000) + 0.5f;
       if ((433175 == frequency) || (433375 == frequency) || (433575 == frequency)) {
         channel = (frequency - 433175) / 200;
       } else {
@@ -229,7 +229,7 @@ uint32_t LoraWanFrequencyToChannel(void) {
         channel = 2;
       }
       if (250 == channel) {
-        Lora->settings.frequency = 868.1;
+        Lora->settings.frequency = 868.1f;
         Lora->Config(false);
         channel = 0;
       }
@@ -317,11 +317,11 @@ void LoraWanRadioInfo(uint8_t mode, void* pInfo, uint32_t uChannel = 0) {
   //      if (uChannel > 71) uChannel = 71;   See note above
           if (uChannel > 63) uChannel = 63;   
           if (uChannel < 64) {
-              (*pResult).frequency        = TAS_LORAWAN_AU915_FREQUENCY_UP1 + (uChannel * 0.2);
+              (*pResult).frequency        = TAS_LORAWAN_AU915_FREQUENCY_UP1 + (uChannel * 0.2f);
               (*pResult).bandwidth        = TAS_LORAWAN_AU915_BANDWIDTH_UP1;               // DR2
               (*pResult).spreading_factor = TAS_LORAWAN_AU915_SPREADING_FACTOR_UP1;        // DR2
           } else {
-              (*pResult).frequency        = TAS_LORAWAN_AU915_FREQUENCY_UP2 + ((uChannel-64) * 1.6);
+              (*pResult).frequency        = TAS_LORAWAN_AU915_FREQUENCY_UP2 + ((uChannel-64) * 1.6f);
               (*pResult).bandwidth        = TAS_LORAWAN_AU915_BANDWIDTH_UP2;               // DR6
               (*pResult).spreading_factor = TAS_LORAWAN_AU915_SPREADING_FACTOR_UP2;        // DR6
           }
@@ -331,11 +331,11 @@ void LoraWanRadioInfo(uint8_t mode, void* pInfo, uint32_t uChannel = 0) {
           // RX1 DR depends on the Uplink settings
           // https://lora-alliance.org/wp-content/uploads/2020/11/lorawan_regional_parameters_v1.0.3reva_0.pdf
           // Page 41
-          uint32_t UplinkDR = (125.0 == Lora->settings.bandwidth) ? (12 - Lora->settings.spreading_factor) : 6;  // 0 .. 6
+          uint32_t UplinkDR = (125.0f == Lora->settings.bandwidth) ? (12 - Lora->settings.spreading_factor) : 6;  // 0 .. 6
           uint32_t RX1DR    = pgm_read_byte(&RX1DRs[UplinkDR]);
           uint32_t RX1SF    = pgm_read_byte(&SF[RX1DR]);
-          float    RX1BW    = (RX1DR > 5) ? 500.0 : 125.0;      
-          (*pResult).frequency        = TAS_LORAWAN_AU915_FREQUENCY_DN + (UplinkChannelBand * 0.6);
+          float    RX1BW    = (RX1DR > 5) ? 500.0f : 125.0f;      
+          (*pResult).frequency        = TAS_LORAWAN_AU915_FREQUENCY_DN + (UplinkChannelBand * 0.6f);
           (*pResult).bandwidth        = RX1BW;
           (*pResult).spreading_factor = RX1SF;
           break;
@@ -354,14 +354,14 @@ void LoraWanRadioInfo(uint8_t mode, void* pInfo, uint32_t uChannel = 0) {
     case TAS_LORA_REGION_EU433: {
       switch (mode) {
         case TAS_LORAWAN_RADIO_UPLINK: {
-          (*pResult).frequency        = TAS_LORAWAN_EU433_FREQUENCY + (uChannel * 0.2);
+          (*pResult).frequency        = TAS_LORAWAN_EU433_FREQUENCY + (uChannel * 0.2f);
           (*pResult).bandwidth        = TAS_LORAWAN_BANDWIDTH;
           (*pResult).spreading_factor = TAS_LORAWAN_SPREADING_FACTOR;
           break;
         }
         case TAS_LORAWAN_RADIO_RX1: {
           // RX1 uses the uplink channel
-          (*pResult).frequency        = TAS_LORAWAN_EU433_FREQUENCY + (uChannel * 0.2);
+          (*pResult).frequency        = TAS_LORAWAN_EU433_FREQUENCY + (uChannel * 0.2f);
           (*pResult).bandwidth        = TAS_LORAWAN_BANDWIDTH_RX1;
           (*pResult).spreading_factor = TAS_LORAWAN_SPREADING_FACTOR_RX1;
           break;
@@ -649,7 +649,7 @@ void LoraWanSendLinkADRReq(uint32_t node) {
       //Ref: https://lora-alliance.org/wp-content/uploads/2020/11/lorawan_regional_parameters_v1.0.3reva_0.pdf 
       //     page 39
       uint8_t uChannel   = LoraWanFrequencyToChannel();  // 0..71
-      uint8_t ChMaskCntl = uChannel /16.0;           // 0..4
+      uint8_t ChMaskCntl = uChannel /16;             // 0..4
       uChannel           = uChannel %16;             // 0..15
       uint16_t uMask     = 0x01 << uChannel;
 

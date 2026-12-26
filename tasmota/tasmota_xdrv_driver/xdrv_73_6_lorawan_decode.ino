@@ -118,7 +118,7 @@ void LoraWanDecode(struct LoraNodeData_t* node_data) {
           // 03 0F 19 2C 8A00 040000 - button
           // 00 0F 19 2C 0000 050000 - door
           uint8_t status = node_data->payload[0];
-          float battery_volt = (float)(21 + node_data->payload[1]) / 10.0;
+          float battery_volt = (float)(21 + node_data->payload[1]) / 10.0f;
           int temperature = node_data->payload[2]; 
           int humidity = node_data->payload[3];
           uint32_t elapsed_time = node_data->payload[4] | (node_data->payload[5] << 8);

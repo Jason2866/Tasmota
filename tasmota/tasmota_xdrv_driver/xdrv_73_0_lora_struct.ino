@@ -24,22 +24,22 @@
 
 // AU915 value
 #ifndef TAS_LORA_AU915_FREQUENCY
-#define TAS_LORA_AU915_FREQUENCY                   915.2  // Allowed values range from 150.0 to 960.0 MHz
+#define TAS_LORA_AU915_FREQUENCY                  915.2f  // Allowed values range from 150.0 to 960.0 MHz
 #endif
 
 // EU868 value
 #ifndef TAS_LORA_FREQUENCY
-#define TAS_LORA_FREQUENCY                         868.0  // Allowed values range from 150.0 to 960.0 MHz
+#define TAS_LORA_FREQUENCY                        868.0f  // Allowed values range from 150.0 to 960.0 MHz
 #endif
 
 // EU433 value
 #ifndef TAS_LORA_EU433_FREQUENCY
-#define TAS_LORA_EU433_FREQUENCY                 433.175  // Allowed values range from 150.0 to 960.0 MHz
+#define TAS_LORA_EU433_FREQUENCY                433.175f  // Allowed values range from 150.0 to 960.0 MHz
 #endif
 
 // Common LoRa values
 #ifndef TAS_LORA_BANDWIDTH
-#define TAS_LORA_BANDWIDTH                         125.0  // Allowed values are 7.8, 10.4, 15.6, 20.8, 31.25, 41.7, 62.5, 125.0, 250.0 and 500.0 kHz
+#define TAS_LORA_BANDWIDTH                        125.0f  // Allowed values are 7.8, 10.4, 15.6, 20.8, 31.25, 41.7, 62.5, 125.0, 250.0 and 500.0 kHz
 #endif
 #ifndef TAS_LORA_SPREADING_FACTOR
 #define TAS_LORA_SPREADING_FACTOR                    9    // Allowed values range from 5 to 12
@@ -57,7 +57,7 @@
 #define TAS_LORA_PREAMBLE_LENGTH                     8    // Allowed values range from 1 to 65535
 #endif
 #ifndef TAS_LORA_CURRENT_LIMIT
-#define TAS_LORA_CURRENT_LIMIT                      60.0  // Overcurrent Protection - OCP in mA
+#define TAS_LORA_CURRENT_LIMIT                     60.0f  // Overcurrent Protection - OCP in mA
 #endif
 #ifndef TAS_LORA_HEADER
 #define TAS_LORA_HEADER                              0    // Explicit (0) or Implicit (1 to 4) Header
@@ -72,27 +72,27 @@
 // These are default AU915 values when waiting for JOIN REQUEST 
 // AU915 has 2 sets up UPLINK channels
 #ifndef TAS_LORAWAN_AU915_FREQUENCY_UP1 
-#define TAS_LORAWAN_AU915_FREQUENCY_UP1            915.2  // Channel 0. There are 64 125 MHz channels (0-63), spaced 0.2 MHz apart.
+#define TAS_LORAWAN_AU915_FREQUENCY_UP1           915.2f  // Channel 0. There are 64 125 MHz channels (0-63), spaced 0.2 MHz apart.
 #endif
 #ifndef TAS_LORAWAN_AU915_BANDWIDTH_UP1
-#define TAS_LORAWAN_AU915_BANDWIDTH_UP1            125.0  // Allowed values are 125.0 and 500.0 kHz
+#define TAS_LORAWAN_AU915_BANDWIDTH_UP1           125.0f  // Allowed values are 125.0 and 500.0 kHz
 #endif
 #ifndef TAS_LORAWAN_AU915_SPREADING_FACTOR_UP1
 #define TAS_LORAWAN_AU915_SPREADING_FACTOR_UP1      10    // Allowed values range from 7 to 12
 #endif
 
 #ifndef TAS_LORAWAN_AU915_FREQUENCY_UP2 
-#define TAS_LORAWAN_AU915_FREQUENCY_UP2            915.9  // Channel 64. There are 8 500 MHz channels (64-71), spaced 1.6 MHz apart
+#define TAS_LORAWAN_AU915_FREQUENCY_UP2           915.9f  // Channel 64. There are 8 500 MHz channels (64-71), spaced 1.6 MHz apart
 #endif
 #ifndef TAS_LORAWAN_AU915_BANDWIDTH_UP2
-#define TAS_LORAWAN_AU915_BANDWIDTH_UP2            500.0  // Allowed values are 125.0 and 500.0 kHz
+#define TAS_LORAWAN_AU915_BANDWIDTH_UP2           500.0f  // Allowed values are 125.0 and 500.0 kHz
 #endif
 #ifndef TAS_LORAWAN_AU915_SPREADING_FACTOR_UP2
 #define TAS_LORAWAN_AU915_SPREADING_FACTOR_UP2       8    // Allowed values range from 7 to 12
 #endif
 
 #ifndef TAS_LORAWAN_AU915_FREQUENCY_DN 
-#define TAS_LORAWAN_AU915_FREQUENCY_DN             923.3  // Channel 0 down
+#define TAS_LORAWAN_AU915_FREQUENCY_DN            923.3f  // Channel 0 down
 #endif
 
 #ifndef TAS_LORAWAN_AU915_BANDWIDTH_RX1             
@@ -111,27 +111,27 @@
 
 // EU868 values
 #ifndef TAS_LORAWAN_FREQUENCY
-#define TAS_LORAWAN_FREQUENCY                      868.1  // Allowed values are 868.1, 868.3 and 868.5 MHz
+#define TAS_LORAWAN_FREQUENCY                     868.1f  // Allowed values are 868.1, 868.3 and 868.5 MHz
 #endif
 #ifndef TAS_LORAWAN_BANDWIDTH
-#define TAS_LORAWAN_BANDWIDTH                      125.0  // Allowed values are 125.0 and 250.0 kHz
+#define TAS_LORAWAN_BANDWIDTH                     125.0f  // Allowed values are 125.0 and 250.0 kHz
 #endif
 #ifndef TAS_LORAWAN_SPREADING_FACTOR
 #define TAS_LORAWAN_SPREADING_FACTOR                 9    // Allowed values range from 7 to 12
 #endif
 
 #ifndef TAS_LORAWAN_BANDWIDTH_RX1
-#define TAS_LORAWAN_BANDWIDTH_RX1                  125.0  // DR3
+#define TAS_LORAWAN_BANDWIDTH_RX1                 125.0f  // DR3
 #endif
 #ifndef TAS_LORAWAN_SPREADING_FACTOR_RX1
 #define TAS_LORAWAN_SPREADING_FACTOR_RX1             9    // DR3
 #endif
 
 #ifndef TAS_LORAWAN_FREQUENCY_DN 
-#define TAS_LORAWAN_FREQUENCY_DN                   869.525  // Class B downlink channel
+#define TAS_LORAWAN_FREQUENCY_DN                  869.525f  // Class B downlink channel
 #endif
 #ifndef TAS_LORAWAN_BANDWIDTH_RX2
-#define TAS_LORAWAN_BANDWIDTH_RX2                  125.0  // DR0
+#define TAS_LORAWAN_BANDWIDTH_RX2                 125.0f  // DR0
 #endif
 #ifndef TAS_LORAWAN_SPREADING_FACTOR_RX2
 #define TAS_LORAWAN_SPREADING_FACTOR_RX2            12    // DR0
@@ -139,10 +139,10 @@
 
 // EU433 values
 #ifndef TAS_LORAWAN_EU433_FREQUENCY
-#define TAS_LORAWAN_EU433_FREQUENCY              433.175  // Allowed values are 433.175, 433.375 and 433.575 MHz
+#define TAS_LORAWAN_EU433_FREQUENCY             433.175f  // Allowed values are 433.175, 433.375 and 433.575 MHz
 #endif
 #ifndef TAS_LORAWAN_EU433_FREQUENCY_DN
-#define TAS_LORAWAN_EU433_FREQUENCY_DN           434.665  // RX2 downlink channel
+#define TAS_LORAWAN_EU433_FREQUENCY_DN          434.665f  // RX2 downlink channel
 #endif
 
 // Common LoRaWan values
@@ -159,7 +159,7 @@
 #define TAS_LORAWAN_PREAMBLE_LENGTH                  8    // Allowed values range from 1 to 65535
 #endif
 #ifndef TAS_LORAWAN_CURRENT_LIMIT
-#define TAS_LORAWAN_CURRENT_LIMIT                   60.0  // Overcurrent Protection - OCP in mA
+#define TAS_LORAWAN_CURRENT_LIMIT                  60.0f  // Overcurrent Protection - OCP in mA
 #endif
 #ifndef TAS_LORAWAN_HEADER
 #define TAS_LORAWAN_HEADER                           0    // Explicit (0) or Implicit (1 to 4) Header

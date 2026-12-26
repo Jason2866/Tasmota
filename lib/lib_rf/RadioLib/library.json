@@ -21,6 +21,7 @@
     "headers": "RadioLib.h",
     "build":
     {
-        "libLDFMode": "chain+"
+        "libLDFMode": "chain+",
+        "flags": "-fsingle-precision-constant"
     }
 }

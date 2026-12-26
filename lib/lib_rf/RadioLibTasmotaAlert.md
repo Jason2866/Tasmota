@@ -14,3 +14,7 @@ void inline ArduinoHal::yield() {
   #endif
 }
 ```
+3 - Add in file `\lib\lib_rf\RadioLib\library.json` to section `build` below line (Uses float instead of double constants, saves about 1k flash on ESP32)
+```
+"flags": "-fsingle-precision-constant"
+```
