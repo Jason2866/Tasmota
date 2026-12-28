@@ -79,7 +79,7 @@
 #endif
 
 #ifndef ETH_TYPE
-#define ETH_TYPE          0                      // 0 = LAN8720, 1 = TLK110/IP101, 2 = RTL8201, 3 = DP83848, 4 = DM9051, 5 = KSZ8081, 6 = KSZ8041, 7 = JL1101, 8 = W5500, 9 = KSZ8851
+#define ETH_TYPE          0                      // 0 = LAN8720, 1 = TLK110/IP101, 2 = RTL8201, 3 = DP83848, 4 = DM9051, 5 = KSZ8081, 6 = KSZ8041, 7 = JL1101, 8 = W5500, 9 = KSZ8851, 10 = CH390
 #endif
 
 #ifndef ETH_CLKMODE
@@ -147,6 +147,12 @@ const uint8_t eth_type_xtable[] = {
   ETH_PHY_KSZ8851 | ETH_USES_SPI,     //  9 = KSZ8851
 #else
   ETH_TYPE_UNSUPPORTED, //  9 = KSZ8851
+#endif
+
+#if ETH_PHY_CH390_SUPPORTED
+  ETH_PHY_CH390   | ETH_USES_SPI,     // 10 = CH390
+#else
+  ETH_TYPE_UNSUPPORTED, // 10 = CH390
 #endif
 };
 char eth_hostname[sizeof(TasmotaGlobal.hostname)];
