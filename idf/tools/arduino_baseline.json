@@ -1,0 +1,19 @@
+{
+  "include": 503,
+  "string": 1763,
+  "stream": 218,
+  "serial": 689,
+  "gpio": 1301,
+  "analog": 90,
+  "time": 2035,
+  "wire": 932,
+  "spi": 370,
+  "wifi": 482,
+  "socket": 498,
+  "http": 524,
+  "fs": 332,
+  "update": 31,
+  "esp": 107,
+  "ticker": 30,
+  "arduino_if": 284
+}

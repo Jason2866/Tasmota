@@ -1,0 +1,5 @@
+# Copy of https://raw.githubusercontent.com/Jason2866/esp32-arduino-lib-builder/69dfd505f44f515a6b1eae5cef5699eab93b6a79/configs/defconfig.opi
+# Do not edit, see idf/tools/import_sdkconfig.py
+
+CONFIG_ESPTOOLPY_OCT_FLASH=y
+CONFIG_ESPTOOLPY_FLASH_SAMPLE_MODE_DTR=y

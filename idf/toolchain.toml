@@ -1,0 +1,29 @@
+# ESP-IDF versions used to build Tasmota32.
+#
+# The Tasmota platform is the master: "platform" has to name the platform release which is set in
+# platformio_tasmota32.ini (idf55) and in the ESP32-S31 environments (idf61). The IDF archive is the
+# one this platform release uses. "tasbuild.py check" fails if they no longer match.
+# Compilers, esptool etc. are not listed here, their versions come from the IDF release.
+
+[idf55]
+platform   = "https://github.com/tasmota/platform-espressif32/releases/download/2026.12.50/platform-espressif32.zip"
+version    = "5.5.5"
+url        = "https://github.com/tasmota/esp-idf/releases/download/v5.5.5-gcc153-1/esp-idf-v5.5.5.tar.xz"
+sha256     = "4866226a1988178dfd28fd919da53ced898f249f6d381eaace215209dcb033ac"
+# Source of idf/sdkconfig/idf55, see tools/import_sdkconfig.py
+lib_builder = "69dfd505f44f515a6b1eae5cef5699eab93b6a79"
+
+[idf61]
+platform   = "https://github.com/tasmota/platform-espressif32/releases/download/2026.12.60/platform-espressif32.zip"
+version    = "6.1.1"
+url        = "https://github.com/tasmota/esp-idf/releases/download/v6.1.1.20261129/esp-idf-v6.1.1.tar.xz"
+sha256     = "809754c9a1b173526b465e88351370527428489d3dd29cdb9734e816d2fba30f"
+lib_builder = "fd4681af626ae3b7b0e012fe13779caf062c89f2"
+
+# ESP8266: the Arduino core of Tasmota. The compiler is the one of ESP-IDF 5.5.
+# "platform" is the release which is set in platformio.ini. It uses a branch of the core, this is its commit.
+[esp8266]
+platform   = "https://github.com/tasmota/platform-espressif8266/releases/download/2026.12.00/platform-espressif8266.zip"
+version    = "2.7.8-ebec38f0"
+url        = "https://github.com/tasmota/Arduino/archive/ebec38f0a08de163c1b5fa48834c8d8600b9778d.tar.gz"
+sha256     = "d54c1527eafe4ef1ffca421a3231ab8779dab22c839820696056ae8bd1976d16"

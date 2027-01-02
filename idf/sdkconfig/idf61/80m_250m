@@ -1,0 +1,5 @@
+# Copy of https://raw.githubusercontent.com/Jason2866/esp32-arduino-lib-builder/fd4681af626ae3b7b0e012fe13779caf062c89f2/configs/defconfig.80m_250m
+# Do not edit, see idf/tools/import_sdkconfig.py
+
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+CONFIG_SPIRAM_SPEED_250M=y

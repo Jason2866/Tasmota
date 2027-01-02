@@ -1,0 +1,5 @@
+# Files without any use of Arduino. "arduino_audit.py --check" fails if one of them uses it again.
+# Add a file here when it is ported. The path is relative to the root of the repository.
+
+lib/default/TasHal/src/TasHalTime_idf.cpp
+lib/default/TasHal/src/TasHalGpio_idf.cpp

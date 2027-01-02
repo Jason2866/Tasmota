@@ -1,0 +1,18 @@
+# Own variants for the ESP-IDF build. Copy this file to idf/variants_user.toml
+# All keys are explained in idf/variants.toml. A variant may extend another one.
+
+[variant.tasmota32-rangeextender]
+extends   = "tasmota32"
+defines   = ["USE_WIFI_RANGE_EXTENDER", "USE_WIFI_RANGE_EXTENDER_NAPT"]
+ota_url   = ""
+
+[variant.tasmota32-nopsram]
+extends   = "tasmota32"
+undefine  = ["BOARD_HAS_PSRAM"]
+defines   = ["DISABLE_PSRAMCHECK", "CODE_IMAGE_STR=\"tasmota32-nopsram\""]
+ota_url   = ""
+
+[variant.tasmota32s3-qio_opi-all]
+board     = "esp32s3-qio_opi"
+defines   = ["USE_WEBCAM", "USE_BERRY_ULP", "FIRMWARE_LVGL", "USE_LVGL_OPENHASP"]
+ota_url   = ""

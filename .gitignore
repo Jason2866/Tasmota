@@ -69,3 +69,8 @@ tasmota-qemu
 # Local ESP-IDF build files, not tracked
 /sdkconfig.defaults
 /CMakeLists.txt
+
+# ESP-IDF build in idf/, see idf/README.md
+!/idf/**/CMakeLists.txt
+/idf/build
+/idf/variants_user.toml

@@ -1,0 +1,10 @@
+# Copy of https://raw.githubusercontent.com/Jason2866/esp32-arduino-lib-builder/69dfd505f44f515a6b1eae5cef5699eab93b6a79/configs/defconfig.120m
+# Do not edit, see idf/tools/import_sdkconfig.py
+
+CONFIG_IDF_EXPERIMENTAL_FEATURES=y
+CONFIG_ESPTOOLPY_FLASHFREQ_120M=y
+CONFIG_SPIRAM_SPEED_120M=y
+CONFIG_SPIRAM_SPEED=120
+CONFIG_SPI_FLASH_HPM_ENABLE=y
+CONFIG_SPI_FLASH_HPM_AUTO=y
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y

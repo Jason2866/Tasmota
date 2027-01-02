@@ -1,0 +1,691 @@
+# Tasmota32 firmware variants for the ESP-IDF build, used by idf/tasbuild.py
+#
+# While PlatformIO still builds the releases, platformio_tasmota_env32.ini and boards/*.json stay the
+# reference. "idf/tasbuild.py check" compares every variant with them. Change both together.
+#
+# Own variants belong in idf/variants_user.toml (not tracked), see variants_user_sample.toml.
+
+[defaults]
+# Defined for all Tasmota sources and libraries, not for the components of ESP-IDF
+defines = [
+  "ESP32", "TASMOTA", "USE_CONFIG_OVERRIDE", "CORE_DEBUG_LEVEL=0", "USE_IPV6",
+  "BUFFER_LENGTH=128", "HTTP_UPLOAD_BUFLEN=2048", "MQTT_MAX_PACKET_SIZE=1200",
+  "uint32=uint32_t", "uint16=uint16_t", "uint8=uint8_t", "sint8_t=int8_t", "sint32_t=int32_t", "sint16_t=int16_t",
+  "memcpy_P=memcpy", "memcmp_P=memcmp", "USE_SHA_ROM", "USE_4K_RSA",
+]
+ota_url = "http://ota.tasmota.com/tasmota32/release/{variant}.bin"
+
+# ------------------------------------------------------------------------------------------------
+# Chip configurations: IDF target and sdkconfig fragments (files in idf/sdkconfig/<idf>/)
+#   psram  fragment for boards which do not select one
+#   flash  fragment to use in place of the one named after the flash frequency
+# ------------------------------------------------------------------------------------------------
+
+[config]
+esp32      = { target = "esp32",    idf = "idf55", psram = "qio_ram" }
+esp32u     = { target = "esp32",    idf = "idf55" }                              # single core
+esp32s2    = { target = "esp32s2",  idf = "idf55", psram = "qio_ram" }
+esp32s3    = { target = "esp32s3",  idf = "idf55", psram = "qio_ram" }
+esp32c2    = { target = "esp32c2",  idf = "idf55" }
+esp32c3    = { target = "esp32c3",  idf = "idf55" }
+esp32c5    = { target = "esp32c5",  idf = "idf55", psram = "qio_ram" }
+esp32c6    = { target = "esp32c6",  idf = "idf55" }
+esp32c61   = { target = "esp32c61", idf = "idf55", psram = "qio_ram" }
+esp32p4    = { target = "esp32p4",  idf = "idf55", psram = "qio_ram", flash = "250m" }  # revision 3
+esp32p4_es = { target = "esp32p4",  idf = "idf55", psram = "qio_ram", flash = "250m" }  # before revision 3
+esp32s31   = { target = "esp32s31", idf = "idf61", psram = "opi_ram", flash = "80m_250m" }
+
+# ------------------------------------------------------------------------------------------------
+# Boards
+# ------------------------------------------------------------------------------------------------
+
+[board.esp32-fix]
+config     = "esp32"
+defines    = ["BOARD_HAS_PSRAM", "HAS_PSRAM_FIX", "ESP32_4M"]
+cpu_mhz    = 240
+flash_mode = "dio"
+flash_mhz  = 80
+flash_size = "4MB"
+partitions = "esp32_partition_app2880k_fs320k.csv"
+safeboot   = "tasmota32-safeboot"
+baud       = 460800
+
+[board.esp32-solo1]
+config     = "esp32u"
+defines    = ["ESP32_4M", "CORE32SOLO1"]
+cpu_mhz    = 160
+flash_mode = "dio"
+flash_mhz  = 40
+flash_size = "4MB"
+partitions = "esp32_partition_app2880k_fs320k.csv"
+safeboot   = "tasmota32solo1-safeboot"
+baud       = 460800
+
+[board.esp32]
+config     = "esp32"
+defines    = ["BOARD_HAS_PSRAM", "ESP32_4M"]
+cpu_mhz    = 160
+flash_mode = "dio"
+flash_mhz  = 40
+flash_size = "4MB"
+partitions = "esp32_partition_app2880k_fs320k.csv"
+safeboot   = "tasmota32-safeboot"
+baud       = 460800
+
+[board.esp32c2]
+config     = "esp32c2"
+defines    = ["ESP32_4M", "ESP32C2"]
+cpu_mhz    = 120
+flash_mode = "qio"
+flash_mhz  = 60
+flash_size = "4MB"
+partitions = "esp32_partition_app2880k_fs320k.csv"
+safeboot   = "tasmota32c2-safeboot"
+baud       = 460800
+
+[board.esp32c2_2M]
+config     = "esp32c2"
+defines    = ["ESP32_2M", "ESP32C2"]
+cpu_mhz    = 120
+flash_mode = "qio"
+flash_mhz  = 60
+flash_size = "2MB"
+partitions = "esp32_partition_app1245k_fs64k.csv"
+safeboot   = "tasmota32c2-safeboot"
+baud       = 460800
+
+[board.esp32c3]
+config     = "esp32c3"
+defines    = ["ESP32_4M", "ESP32C3", "USE_USB_CDC_CONSOLE"]
+cpu_mhz    = 160
+flash_mode = "dio"
+flash_mhz  = 80
+flash_size = "4MB"
+partitions = "esp32_partition_app2880k_fs320k.csv"
+safeboot   = "tasmota32c3-safeboot"
+baud       = 2000000
+
+[board.esp32c3ser]
+config     = "esp32c3"
+defines    = ["ESP32_4M", "ESP32C3"]
+cpu_mhz    = 160
+flash_mode = "dio"
+flash_mhz  = 80
+flash_size = "4MB"
+partitions = "esp32_partition_app2880k_fs320k.csv"
+safeboot   = "tasmota32c3ser-safeboot"
+baud       = 460800
+
+[board.esp32c5]
+config     = "esp32c5"
+defines    = ["ESP32_4M", "ESP32C5", "USE_USB_CDC_CONSOLE"]
+cpu_mhz    = 240
+flash_mode = "qio"
+flash_mhz  = 80
+flash_size = "4MB"
+partitions = "esp32_partition_app2880k_fs320k.csv"
+safeboot   = "tasmota32c5-safeboot"
+baud       = 2000000
+
+[board.esp32c5ser]
+config     = "esp32c5"
+defines    = ["ESP32_4M", "ESP32C5"]
+cpu_mhz    = 240
+flash_mode = "qio"
+flash_mhz  = 80
+flash_size = "4MB"
+partitions = "esp32_partition_app2880k_fs320k.csv"
+safeboot   = "tasmota32c5ser-safeboot"
+baud       = 460800
+
+[board.esp32c6]
+config     = "esp32c6"
+defines    = ["ESP32_4M", "ESP32C6", "USE_USB_CDC_CONSOLE"]
+cpu_mhz    = 160
+flash_mode = "qio"
+flash_mhz  = 80
+flash_size = "4MB"
+partitions = "esp32_partition_app2880k_fs320k.csv"
+safeboot   = "tasmota32c6-safeboot"
+baud       = 2000000
+
+[board.esp32c6ser]
+config     = "esp32c6"
+defines    = ["ESP32_4M", "ESP32C6"]
+cpu_mhz    = 160
+flash_mode = "qio"
+flash_mhz  = 80
+flash_size = "4MB"
+partitions = "esp32_partition_app2880k_fs320k.csv"
+safeboot   = "tasmota32c6ser-safeboot"
+baud       = 460800
+
+[board.esp32c61]
+config     = "esp32c61"
+defines    = ["ESP32_4M", "BOARD_HAS_PSRAM", "ESP32C61", "USE_USB_CDC_CONSOLE"]
+cpu_mhz    = 160
+flash_mode = "qio"
+flash_mhz  = 80
+flash_size = "4MB"
+partitions = "esp32_partition_app2880k_fs320k.csv"
+safeboot   = "tasmota32c61-safeboot"
+baud       = 2000000
+
+[board.esp32c61ser]
+config     = "esp32c61"
+defines    = ["ESP32_4M", "BOARD_HAS_PSRAM", "ESP32C61"]
+cpu_mhz    = 160
+flash_mode = "qio"
+flash_mhz  = 80
+flash_size = "4MB"
+partitions = "esp32_partition_app2880k_fs320k.csv"
+safeboot   = "tasmota32c61ser-safeboot"
+baud       = 460800
+
+[board.esp32p4]
+config     = "esp32p4_es"
+defines    = ["ESP32P4ES", "ESP32_16M", "BOARD_HAS_PSRAM", "USE_USB_CDC_CONSOLE"]
+cpu_mhz    = 360
+flash_mode = "qio"
+flash_mhz  = 80
+flash_size = "16MB"
+partitions = "esp32_partition_app3904k_fs11584k.csv"
+safeboot   = "tasmota32p4-safeboot"
+baud       = 1500000
+
+[board.esp32p4r3]
+config     = "esp32p4"
+defines    = ["ESP32P4R3", "ESP32_16M", "BOARD_HAS_PSRAM", "USE_USB_CDC_CONSOLE"]
+cpu_mhz    = 400
+flash_mode = "qio"
+flash_mhz  = 80
+flash_size = "16MB"
+partitions = "esp32_partition_app3904k_fs11584k.csv"
+safeboot   = "tasmota32p4r3-safeboot"
+baud       = 1500000
+
+[board.esp32p4r3ser]
+config     = "esp32p4"
+defines    = ["ESP32P4R3", "ESP32_16M", "BOARD_HAS_PSRAM"]
+cpu_mhz    = 400
+flash_mode = "qio"
+flash_mhz  = 80
+flash_size = "16MB"
+partitions = "esp32_partition_app3904k_fs11584k.csv"
+safeboot   = "tasmota32p4r3-safeboot"
+baud       = 1500000
+
+[board.esp32p4ser]
+config     = "esp32p4_es"
+defines    = ["ESP32P4ES", "ESP32_16M", "BOARD_HAS_PSRAM"]
+cpu_mhz    = 360
+flash_mode = "qio"
+flash_mhz  = 80
+flash_size = "16MB"
+partitions = "esp32_partition_app3904k_fs11584k.csv"
+safeboot   = "tasmota32p4-safeboot"
+baud       = 1500000
+
+[board.esp32s2]
+config     = "esp32s2"
+defines    = ["BOARD_HAS_PSRAM", "ESP32_4M", "ESP32S2"]
+cpu_mhz    = 240
+flash_mode = "dio"
+flash_mhz  = 80
+flash_size = "4MB"
+partitions = "esp32_partition_app2880k_fs320k.csv"
+safeboot   = "tasmota32s2-safeboot"
+baud       = 460800
+
+[board.esp32s2cdc]
+config     = "esp32s2"
+defines    = ["BOARD_HAS_PSRAM", "USE_USB_CDC_CONSOLE", "ESP32_4M", "ESP32S2"]
+cpu_mhz    = 240
+flash_mode = "dio"
+flash_mhz  = 80
+flash_size = "4MB"
+partitions = "esp32_partition_app2880k_fs320k.csv"
+safeboot   = "tasmota32s2cdc-safeboot"
+baud       = 2000000
+before_reset = "usb-reset"
+
+[board.esp32s3-opi_opi]
+config     = "esp32s3"
+defines    = ["BOARD_HAS_PSRAM", "USE_USB_CDC_CONSOLE", "ESP32_4M", "ESP32S3"]
+cpu_mhz    = 240
+flash_mode = "opi"
+flash_mhz  = 80
+flash_size = "4MB"
+psram      = "opi_ram"
+partitions = "esp32_partition_app2880k_fs320k.csv"
+safeboot   = "tasmota32s3-safeboot"
+baud       = 2000000
+
+[board.esp32s3-opi_opi_120]
+config     = "esp32s3"
+defines    = ["BOARD_HAS_PSRAM", "USE_USB_CDC_CONSOLE", "ESP32_4M", "ESP32S3"]
+cpu_mhz    = 240
+flash_mode = "opi"
+flash_mhz  = 120
+flash_size = "4MB"
+psram      = "opi_ram"
+partitions = "esp32_partition_app2880k_fs320k.csv"
+safeboot   = "tasmota32s3-safeboot"
+baud       = 2000000
+
+[board.esp32s3-qio_opi]
+config     = "esp32s3"
+defines    = ["BOARD_HAS_PSRAM", "USE_USB_CDC_CONSOLE", "ESP32_4M", "ESP32S3"]
+cpu_mhz    = 240
+flash_mode = "qio"
+flash_mhz  = 80
+flash_size = "4MB"
+psram      = "opi_ram"
+partitions = "esp32_partition_app2880k_fs320k.csv"
+safeboot   = "tasmota32s3-safeboot"
+baud       = 2000000
+
+[board.esp32s3-qio_opi_120]
+config     = "esp32s3"
+defines    = ["BOARD_HAS_PSRAM", "USE_USB_CDC_CONSOLE", "ESP32_4M", "ESP32S3"]
+cpu_mhz    = 240
+flash_mode = "qio"
+flash_mhz  = 120
+flash_size = "4MB"
+psram      = "opi_ram"
+partitions = "esp32_partition_app2880k_fs320k.csv"
+safeboot   = "tasmota32s3-safeboot"
+baud       = 2000000
+
+[board.esp32s3-qio_qspi]
+config     = "esp32s3"
+defines    = ["BOARD_HAS_PSRAM", "USE_USB_CDC_CONSOLE", "ESP32_4M", "ESP32S3"]
+cpu_mhz    = 240
+flash_mode = "qio"
+flash_mhz  = 80
+flash_size = "4MB"
+psram      = "qio_ram"
+partitions = "esp32_partition_app2880k_fs320k.csv"
+safeboot   = "tasmota32s3-safeboot"
+baud       = 2000000
+
+[board.esp32s3-qio_qspi_120]
+config     = "esp32s3"
+defines    = ["BOARD_HAS_PSRAM", "USE_USB_CDC_CONSOLE", "ESP32_4M", "ESP32S3"]
+cpu_mhz    = 240
+flash_mode = "qio"
+flash_mhz  = 120
+flash_size = "4MB"
+psram      = "qio_ram"
+partitions = "esp32_partition_app2880k_fs320k.csv"
+safeboot   = "tasmota32s3-safeboot"
+baud       = 2000000
+
+[board.esp32s3ser-opi_opi]
+config     = "esp32s3"
+defines    = ["BOARD_HAS_PSRAM", "ESP32_4M", "ESP32S3"]
+cpu_mhz    = 240
+flash_mode = "opi"
+flash_mhz  = 80
+flash_size = "4MB"
+psram      = "opi_ram"
+partitions = "esp32_partition_app2880k_fs320k.csv"
+safeboot   = "tasmota32s3ser-safeboot"
+baud       = 460800
+
+[board.esp32s3ser-opi_opi_120]
+config     = "esp32s3"
+defines    = ["BOARD_HAS_PSRAM", "ESP32_4M", "ESP32S3"]
+cpu_mhz    = 240
+flash_mode = "opi"
+flash_mhz  = 120
+flash_size = "4MB"
+psram      = "opi_ram"
+partitions = "esp32_partition_app2880k_fs320k.csv"
+safeboot   = "tasmota32s3ser-safeboot"
+baud       = 460800
+
+[board.esp32s3ser-qio_opi]
+config     = "esp32s3"
+defines    = ["BOARD_HAS_PSRAM", "ESP32_4M", "ESP32S3"]
+cpu_mhz    = 240
+flash_mode = "qio"
+flash_mhz  = 80
+flash_size = "4MB"
+psram      = "opi_ram"
+partitions = "esp32_partition_app2880k_fs320k.csv"
+safeboot   = "tasmota32s3ser-safeboot"
+baud       = 460800
+
+[board.esp32s3ser-qio_opi_120]
+config     = "esp32s3"
+defines    = ["BOARD_HAS_PSRAM", "ESP32_4M", "ESP32S3"]
+cpu_mhz    = 240
+flash_mode = "qio"
+flash_mhz  = 120
+flash_size = "4MB"
+psram      = "opi_ram"
+partitions = "esp32_partition_app2880k_fs320k.csv"
+safeboot   = "tasmota32s3ser-safeboot"
+baud       = 460800
+
+[board.esp32s3ser-qio_qspi]
+config     = "esp32s3"
+defines    = ["BOARD_HAS_PSRAM", "ESP32_4M", "ESP32S3"]
+cpu_mhz    = 240
+flash_mode = "qio"
+flash_mhz  = 80
+flash_size = "4MB"
+psram      = "qio_ram"
+partitions = "esp32_partition_app2880k_fs320k.csv"
+safeboot   = "tasmota32s3ser-safeboot"
+baud       = 460800
+
+[board.esp32s31-qio_opi]
+config     = "esp32s31"
+defines    = ["BOARD_HAS_PSRAM", "USE_USB_CDC_CONSOLE", "ESP32_16M", "ESP32S31"]
+cpu_mhz    = 320
+flash_mode = "qio"
+flash_mhz  = 80
+flash_size = "16MB"
+psram      = "opi_ram"
+partitions = "esp32_partition_app3904k_fs11392k.csv"
+safeboot   = "tasmota32s31-safeboot"
+baud       = 2000000
+
+[board.esp32s31ser-qio_opi]
+config     = "esp32s31"
+defines    = ["BOARD_HAS_PSRAM", "ESP32_16M", "ESP32S31"]
+cpu_mhz    = 320
+flash_mode = "qio"
+flash_mhz  = 80
+flash_size = "16MB"
+psram      = "opi_ram"
+partitions = "esp32_partition_app3904k_fs11392k.csv"
+safeboot   = "tasmota32s31ser-safeboot"
+baud       = 2000000
+
+# ------------------------------------------------------------------------------------------------
+# Safeboot firmware. Runs from the "safeboot" (factory) partition.
+#   sdkconfig  additional fragments in idf/sdkconfig/feature/
+#   undefine   defines to remove
+# ------------------------------------------------------------------------------------------------
+
+[variant.tasmota32-safeboot]
+board     = "esp32-solo1"
+defines   = ["FIRMWARE_SAFEBOOT"]
+sdkconfig = ["no_bluetooth"]
+
+
+[variant.tasmota32solo1-safeboot]
+board     = "esp32-solo1"
+defines   = ["FIRMWARE_SAFEBOOT"]
+sdkconfig = ["no_bluetooth"]
+
+
+[variant.tasmota32s2-safeboot]
+board     = "esp32s2"
+defines   = ["FIRMWARE_SAFEBOOT"]
+
+
+[variant.tasmota32s2cdc-safeboot]
+board     = "esp32s2cdc"
+defines   = ["FIRMWARE_SAFEBOOT"]
+
+
+[variant.tasmota32s3-safeboot]
+board     = "esp32s3-qio_qspi"
+defines   = ["FIRMWARE_SAFEBOOT"]
+
+
+[variant.tasmota32s3ser-safeboot]
+board     = "esp32s3ser-qio_qspi"
+defines   = ["FIRMWARE_SAFEBOOT"]
+
+
+[variant.tasmota32c2-safeboot]
+board     = "esp32c2"
+defines   = ["FIRMWARE_SAFEBOOT"]
+sdkconfig = ["no_bluetooth", "no_ipv6", "safeboot_c2"]
+undefine  = ["USE_IPV6"]
+
+
+[variant.tasmota32c3-safeboot]
+board     = "esp32c3"
+defines   = ["FIRMWARE_SAFEBOOT"]
+
+
+[variant.tasmota32c3ser-safeboot]
+board     = "esp32c3ser"
+defines   = ["FIRMWARE_SAFEBOOT"]
+
+
+[variant.tasmota32c5-safeboot]
+board     = "esp32c5"
+defines   = ["FIRMWARE_SAFEBOOT"]
+sdkconfig = ["no_bluetooth", "no_ipv6", "safeboot_small", "safeboot_c5c6"]
+undefine  = ["USE_IPV6"]
+
+
+[variant.tasmota32c5ser-safeboot]
+board     = "esp32c5ser"
+defines   = ["FIRMWARE_SAFEBOOT"]
+sdkconfig = ["no_bluetooth", "no_ipv6", "safeboot_small", "safeboot_c5c6"]
+undefine  = ["USE_IPV6"]
+
+
+[variant.tasmota32c6-safeboot]
+board     = "esp32c6"
+defines   = ["FIRMWARE_SAFEBOOT"]
+sdkconfig = ["no_bluetooth", "no_ipv6", "safeboot_small", "safeboot_c5c6"]
+undefine  = ["USE_IPV6"]
+
+
+[variant.tasmota32c6ser-safeboot]
+board     = "esp32c6ser"
+defines   = ["FIRMWARE_SAFEBOOT"]
+sdkconfig = ["no_bluetooth", "no_ipv6", "safeboot_small", "safeboot_c5c6"]
+undefine  = ["USE_IPV6"]
+
+
+[variant.tasmota32c61-safeboot]
+board     = "esp32c61"
+defines   = ["FIRMWARE_SAFEBOOT"]
+sdkconfig = ["no_bluetooth", "safeboot_small"]
+
+
+[variant.tasmota32c61ser-safeboot]
+board     = "esp32c61ser"
+defines   = ["FIRMWARE_SAFEBOOT"]
+sdkconfig = ["no_bluetooth", "safeboot_small"]
+
+
+[variant.tasmota32p4-safeboot]
+board     = "esp32p4"
+defines   = ["FIRMWARE_SAFEBOOT"]
+
+
+[variant.tasmota32p4ser-safeboot]
+board     = "esp32p4ser"
+defines   = ["FIRMWARE_SAFEBOOT"]
+
+
+[variant.tasmota32p4r3-safeboot]
+board     = "esp32p4r3"
+defines   = ["FIRMWARE_SAFEBOOT"]
+
+
+[variant.tasmota32p4r3ser-safeboot]
+board     = "esp32p4r3ser"
+defines   = ["FIRMWARE_SAFEBOOT"]
+
+
+[variant.tasmota32s31-safeboot]
+board     = "esp32s31-qio_opi"
+defines   = ["FIRMWARE_SAFEBOOT"]
+
+
+[variant.tasmota32s31ser-safeboot]
+board     = "esp32s31ser-qio_opi"
+defines   = ["FIRMWARE_SAFEBOOT"]
+
+
+# ------------------------------------------------------------------------------------------------
+# Standard firmware for each chip
+# ------------------------------------------------------------------------------------------------
+
+[variant.tasmota32]
+board     = "esp32"
+defines   = ["FIRMWARE_TASMOTA32"]
+
+
+[variant.tasmota32solo1]
+board     = "esp32-solo1"
+defines   = ["FIRMWARE_TASMOTA32", "CODE_IMAGE_STR=\"solo1\""]
+
+
+[variant.tasmota32s2]
+board     = "esp32s2"
+defines   = ["FIRMWARE_TASMOTA32"]
+
+
+[variant.tasmota32s2cdc]
+board     = "esp32s2cdc"
+defines   = ["FIRMWARE_TASMOTA32"]
+
+
+[variant.tasmota32s3]
+board     = "esp32s3-qio_qspi"
+defines   = ["FIRMWARE_TASMOTA32"]
+
+
+[variant.tasmota32c2]
+board     = "esp32c2"
+defines   = ["FIRMWARE_TASMOTA32"]
+
+
+[variant.tasmota32c3]
+board     = "esp32c3"
+defines   = ["FIRMWARE_TASMOTA32"]
+
+
+[variant.tasmota32c5]
+board     = "esp32c5"
+defines   = ["FIRMWARE_TASMOTA32"]
+
+
+[variant.tasmota32c6]
+board     = "esp32c6"
+defines   = ["FIRMWARE_TASMOTA32"]
+
+
+[variant.tasmota32c61]
+board     = "esp32c61"
+defines   = ["FIRMWARE_TASMOTA32"]
+
+
+[variant.tasmota32p4]
+board     = "esp32p4"
+defines   = ["FIRMWARE_TASMOTA32"]
+
+
+[variant.tasmota32p4r3]
+board     = "esp32p4r3"
+defines   = ["FIRMWARE_TASMOTA32"]
+
+
+[variant.tasmota32s31]
+board     = "esp32s31-qio_opi"
+defines   = ["FIRMWARE_TASMOTA32"]
+
+
+# ------------------------------------------------------------------------------------------------
+# Firmware with special features
+#   files  copied into the file system of the factory image
+# ------------------------------------------------------------------------------------------------
+
+[variant.tasmota32-webcam]
+board     = "esp32-fix"
+defines   = ["FIRMWARE_WEBCAM", "CAMERA_MODEL_AI_THINKER"]
+
+
+[variant.tasmota32-bluetooth]
+board     = "esp32"
+defines   = ["FIRMWARE_BLUETOOTH"]
+
+
+[variant.tasmota32-display]
+board     = "esp32"
+defines   = ["FIRMWARE_DISPLAYS"]
+
+
+[variant.tasmota32-lvgl]
+board     = "esp32"
+defines   = ["FIRMWARE_LVGL"]
+cpu_mhz   = 240
+
+
+[variant.tasmota32-ir]
+board     = "esp32"
+defines   = ["FIRMWARE_IR"]
+
+
+[variant.tasmota32-zbbrdgpro]
+board     = "esp32"
+defines   = ["FIRMWARE_ZBBRDGPRO"]
+partitions = "esp32_partition_app1856k_fs1344k.csv"
+sdkconfig = ["psram_io5_io18"]
+files     = [
+  "tools/fw_SonoffZigbeeBridgePro_cc2652/Sonoff_ZBPro.autoconf",
+  "tasmota/berry/zigbee/cc2652_flasher.be",
+  "tasmota/berry/zigbee/intelhex.be",
+  "tasmota/berry/zigbee/sonoff_zb_pro_flasher.be",
+  "tools/fw_SonoffZigbeeBridgePro_cc2652/SonoffZBPro_coord_20220219.hex",
+]
+
+
+[variant.tasmota32-donglemax]
+board     = "esp32"
+defines   = ["FIRMWARE_DONGLEM"]
+ota_url   = ""          # not part of the official releases
+files     = ["tools/fw_DongleM/DongleM.autoconf"]
+
+
+[variant.tasmota32-nspanel]
+board     = "esp32"
+defines   = ["FIRMWARE_NSPANEL"]
+sdkconfig = ["psram_io5_io18"]
+
+
+# ------------------------------------------------------------------------------------------------
+# tasmota32-<key>: standard firmware for ESP32 with another language
+# ------------------------------------------------------------------------------------------------
+
+[languages]
+AD = "ca_AD"
+AF = "af_AF"
+BG = "bg_BG"
+BR = "pt_BR"
+CN = "zh_CN"
+CZ = "cs_CZ"
+DE = "de_DE"
+ES = "es_ES"
+FR = "fr_FR"
+FY = "fy_NL"
+GR = "el_GR"
+HE = "he_HE"
+HU = "hu_HU"
+IT = "it_IT"
+KO = "ko_KO"
+LT = "lt_LT"
+NL = "nl_NL"
+PL = "pl_PL"
+PT = "pt_PT"
+RO = "ro_RO"
+RU = "ru_RU"
+SE = "sv_SE"
+SK = "sk_SK"
+TR = "tr_TR"
+TW = "zh_TW"
+UK = "uk_UA"
+VN = "vi_VN"

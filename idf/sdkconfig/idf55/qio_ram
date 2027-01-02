@@ -1,0 +1,6 @@
+# Copy of https://raw.githubusercontent.com/Jason2866/esp32-arduino-lib-builder/69dfd505f44f515a6b1eae5cef5699eab93b6a79/configs/defconfig.qio_ram
+# Do not edit, see idf/tools/import_sdkconfig.py
+
+CONFIG_SPIRAM=y
+# CONFIG_SPIRAM_BOOT_INIT is not set
+# CONFIG_SPIRAM_BOOT_HW_INIT is not set

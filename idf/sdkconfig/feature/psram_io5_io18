@@ -1,0 +1,3 @@
+# Sonoff Zigbee Bridge Pro and NSPanel: PSRAM on other pins
+CONFIG_D0WD_PSRAM_CLK_IO=5
+CONFIG_D0WD_PSRAM_CS_IO=18

@@ -1,0 +1,38 @@
+# ESP8266 firmware variants, used by idf/tasbuild.py. This is a proof of concept with one variant.
+#
+# PlatformIO builds the releases. platformio.ini, platformio_tasmota_env.ini and boards/*.json are the
+# reference, "idf/tasbuild.py check" compares with them.
+
+[defaults]
+ota_url = "http://ota.tasmota.com/tasmota/release/{variant}.bin.gz"
+defines = [
+  "CORE_DEBUG_LEVEL=0", "TASMOTA", "USE_CONFIG_OVERRIDE", "NDEBUG", "FP_IN_IROM", "BEARSSL_SSL_BASIC",
+  "PIO_FRAMEWORK_ARDUINO_ESPRESSIF_SDK22x_190703", "PIO_FRAMEWORK_ARDUINO_LWIP2_HIGHER_BANDWIDTH_LOW_FLASH",
+  "VTABLES_IN_FLASH", "PSTR_ALIGN=1", "MIMETYPE_MINIMAL",
+]
+flags = [
+  "-Wno-deprecated-declarations", "-mtarget-align", "-free", "-fipa-pta", "-Wreturn-type",
+  "-fno-tree-dominator-opts", "-fno-move-loop-invariants", "-fno-early-inlining", "-fno-tree-tail-merge",
+  "-fno-ssa-phiopt", "-fno-tree-loop-im",
+]
+link_flags = ["-Wl,--wrap=sntp_init", "-Wl,--wrap=sntp_stop", "-Wl,--size-opt"]
+# lib/default and the libraries of the Arduino core are always used
+library_dirs = ["lib/lib_basic", "lib/lib_i2c", "lib/lib_display", "lib/lib_ssl", "lib/lib_audio", "lib/lib_rf", "lib/lib_div"]
+ignore_libraries = [
+  "ESP8266Audio", "ESP8266SAM", "ESP8266LLMNR", "ESP8266NetBIOS", "ESP8266SSDP", "ESP8266WiFiMesh", "GDBStub",
+  "ESP8266HTTPUpdateServer", "SPISlave", "Hash", "ArduinoOTA",
+]
+
+[board.esp8266_1M]
+defines    = ["ARDUINO_TASMOTA", "ESP8266", "ARDUINO_ARCH_ESP8266", "ARDUINO_ESP8266_ESP01", "ESP8266_1M"]
+cpu_mhz    = 80
+flash_mode = "dout"
+flash_mhz  = 40
+flash_size = "1M"
+ldscript   = "eagle.flash.1m.ld"
+variant    = "generic"
+max_size   = 995326
+baud       = 115200
+
+[variant.tasmota]
+board = "esp8266_1M"
